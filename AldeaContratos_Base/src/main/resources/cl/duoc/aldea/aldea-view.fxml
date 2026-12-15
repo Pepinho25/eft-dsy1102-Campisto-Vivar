@@ -49,8 +49,9 @@
                 <Label text="CONTRATOS DE LA ALDEA" styleClass="panel-titulo"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <TextField fx:id="filtro" promptText="Buscar por código, descripción o tipo" prefWidth="260"/>
-                <!-- ⛏ MISIÓN 5 · Agrega AQUÍ un Button con text="Completar contrato",
-                     onAction="#completar" y styleClass="btn-oro" -->
+
+                <Button text="Completar contrato" onAction="#completar" styleClass="btn-oro"/>
+
             </HBox>
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                 <columns>

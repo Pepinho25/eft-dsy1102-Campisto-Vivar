@@ -39,20 +39,29 @@ public class ContratoRepository {
 
     // ⛏ MISIÓN 4 · Si existeCodigo(...) → IllegalArgumentException("Ya existe un contrato con el código <CÓDIGO>.")
     //   Si no: dao.guardar(contrato) y después cargar().
+
     public void registrar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 4 pendiente: ContratoRepository.registrar()");
+        if (existeCodigo(contrato.getCodigo())) {   // ← el código del contrato que llega por parámetro (usa su getter)
+            throw new IllegalArgumentException("Ya existe un contrato con el código " + contrato.getCodigo() + ".");   // ← el mismo código de la línea anterior
+        }
+        dao.guardar(contrato);   // ← el método del DAO que inserta un contrato (lo hiciste en la Misión 3)
+        cargar();
     }
 
     // ⛏ MISIÓN 4 · En este orden: contrato.marcarCompletado(); dao.completar(id); y SIEMPRE cargar() (en un finally).
     public void completar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 4 pendiente: ContratoRepository.completar()");
-    }
+        contrato.marcarCompletado();      // ← el método del modelo que lo marca como terminado (Misión 2)
+        try {
+            dao.completar(contrato.getId()); // ← el identificador del contrato (usa su getter)
+        } finally {
+            cargar();                     // ← el método de ESTA clase que recarga la lista desde MySQL
+        }    }
 
     // Cuenta los contratos pendientes (ejemplo de ciclo + condicional).
     public int contarPendientes() {
         int pendientes = 0;
         for (Contrato c : contratos) {
-            if (!c.isCompletado()) {
+            if (c.isCompletado()) {
                 pendientes++;
             }
         }
@@ -63,7 +72,7 @@ public class ContratoRepository {
     public int totalEsmeraldasPorGanar() {
         int total = 0;
         for (Contrato c : contratos) {
-            if (!c.isCompletado()) {
+            if (c.isCompletado()) {
                 total += c.calcularRecompensa();
             }
         }
@@ -72,6 +81,6 @@ public class ContratoRepository {
 
     // ⛏ MISIÓN 4 · Igual que totalEsmeraldasPorGanar(), pero sumando los COMPLETADOS.
     public int totalEsmeraldasGanadas() {
-        return 0; // PROVISIONAL
+        return totalEsmeraldasPorGanar(); // PROVISIONAL
     }
 }
