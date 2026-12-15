@@ -42,7 +42,7 @@ public class ContratoMySQLDAO implements ContratoDAO {
     // ⛏ MISIÓN 3 · INSERT de 6 columnas (codigo, descripcion, tipo, unidades, recompensa_base, completado)
     //   con 6 marcadores "?". Asigna cada "?" en orden y verifica que executeUpdate() devuelva 1.
 
-    private static final String SQL_GUARDAR = "INSERT INTO contratos(codigo, descripcion, tipo, unidades, recompensa_base, completado) VALUES (?, ?, ?, ?, ?, ?) )";
+    private static final String SQL_GUARDAR = "INSERT INTO contratos(codigo, descripcion, tipo, unidades, recompensa_base, completado) VALUES (?, ?, ?, ?, ?, ?)";
 
     @Override
     public void guardar(Contrato contrato) {
@@ -56,10 +56,11 @@ public class ContratoMySQLDAO implements ContratoDAO {
             ps.setBoolean(6, contrato.isCompletado());
 
             int update = ps.executeUpdate();
-            if (update == 1){
+            if (update != 1){
                 throw new PersistenciaException("Error al guardar contrato: " + contrato.getCodigo());
             }else{
-                ps.executeQuery();
+                ResultSet rs = ps.executeQuery();
+                crearDesdeFila(rs);
             }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al guardar contrato: " + e.getMessage());
@@ -80,9 +81,11 @@ public class ContratoMySQLDAO implements ContratoDAO {
              PreparedStatement ps = cn.prepareStatement(SQL_UPDATE)){
             ps.setInt(1,id);
             int filas = ps.executeUpdate();
-            if (filas == 0) {
+            if (filas != 1) {
                 throw new PersistenciaException("El contrato no existe o ya estaba completado");
             }
+            ResultSet rs = ps.executeQuery();
+            crearDesdeFila(rs);
         }catch(SQLException e){
             throw new PersistenciaException("No se pudo completar contrato, ERROR: " + e.getMessage());
         }

@@ -31,6 +31,6 @@ public class ContratoRecoleccion extends Contrato {
     // ⛏ MISIÓN 2 · Regla: recompensa base + 1 esmeralda por cada stack COMPLETO de 64 unidades.
     @Override
     public int calcularRecompensa() {
-        return getRecompensa() + getUnidades()/64; // PROVISIONAL: reemplaza por la regla de Recolección.
+        return getRecompensaBase() + getUnidades()/64; // PROVISIONAL: reemplaza por la regla de Recolección.
     }
 }

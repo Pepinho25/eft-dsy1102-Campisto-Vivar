@@ -65,6 +65,7 @@ public class ContratoRepository {
                 pendientes++;
             }
         }
+        cargar();
         return pendientes;
     }
 
@@ -76,6 +77,7 @@ public class ContratoRepository {
                 total += c.calcularRecompensa();
             }
         }
+        cargar();
         return total;
     }
 
